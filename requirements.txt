@@ -1,0 +1,22 @@
+# One file for everything: the Streamlit app, the notebook and verify.py.
+# Target interpreter: Python 3.13.5 (see .python-version). Python 3.14 will NOT work (no pandas 2.2.3 wheel).
+#
+# EXACT pins: scikit-learn, numpy, pandas, scipy and joblib must equal models/metadata.json.
+# The saved .joblib models are pickles written with scikit-learn 1.8.0 (a newer version was shown to
+# fail to load the HistGradientBoosting model). Check with:  python verify.py
+scikit-learn==1.8.0
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+joblib==1.5.3
+matplotlib==3.10.8
+seaborn==0.13.2
+threadpoolctl>=3.2,<4
+
+# Web app - latest release at packaging time (2026-11-05). Not yet runtime-tested by the author of
+# this file: run `python verify.py` and click through the app once, then keep or change this pin.
+streamlit==1.67.0
+
+# Needed only to run concrete_integrated.ipynb (bounded ranges; the lock file pins exact versions).
+notebook>=7.2,<8
+ipykernel>=6.29,<8

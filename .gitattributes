@@ -1,0 +1,7 @@
+# Keep the dataset byte-for-byte identical on every OS: the notebook and verify.py check its MD5
+# (62de44f8a0f6612d32bb54a676b41c28). The file has CRLF line endings and a UTF-8 BOM, so Git must
+# never normalise it.
+data/raw/*.csv  -text
+*.joblib        binary
+*.png           binary
+Dockerfile      text eol=lf
